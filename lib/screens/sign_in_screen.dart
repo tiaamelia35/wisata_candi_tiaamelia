@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wisata_candi_tiaamelia/providers/auth_provider.dart';
+import 'package:wisata_candi_tiaamelia/screens/sign_up_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -14,7 +15,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  String _errorText = '';
+  final String _errorText = '';
   bool _obscurePassword = true;
 
   void _signIn() {
@@ -85,7 +86,14 @@ class _SignInScreenState extends State<SignInScreen> {
 
                   //TO-DO 8: Pasang TextButton Sign In
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SignUpScreen(),
+                        ),
+                      );
+                    },
                     child: const Text('Belum Punya Akun? Daftar Di Sini.'),
                   ),
                 ],

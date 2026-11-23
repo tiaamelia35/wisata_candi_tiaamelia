@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:wisata_candi_tiaamelia/screens/sign_up_screen.dart';
 import 'providers/auth_provider.dart';
 import 'providers/favorite_provider.dart';
 import 'screens/favorite_screen.dart';
@@ -32,7 +33,8 @@ class MyApp extends StatelessWidget {
           seedColor: Colors.deepPurple,
         ),
       ),
-      home: MainScreen(),
+      // home:  MainScreen(),
+      home: SignUpScreen(),
     );
   }
 }
