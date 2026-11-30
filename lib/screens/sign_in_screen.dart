@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wisata_candi_tiaamelia/providers/auth_provider.dart';
-import 'package:wisata_candi_tiaamelia/screens/sign_up_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -15,14 +15,49 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  final String _errorText = '';
+  String _errorText = '';
   bool _obscurePassword = true;
 
-  void _signIn() {
-    final name = _usernameController.text.trim();
-    if (name.isEmpty) return;
-    context.read<AuthProvider>().signIn(name);
-    Navigator.pop(context);
+  void _signIn() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String savedUsername = prefs.getString('username') ?? '';
+    String savedPassword = prefs.getString('password') ?? '';
+
+    String enteredUsername = _usernameController.text.trim();
+    String enteredPassword = _passwordController.text.trim();
+
+    if (enteredUsername.isEmpty || enteredPassword.isEmpty) {
+      setState(() {
+        _errorText = 'Nama pengguna dan kata sandi harus diisi';
+      });
+      return;
+    }
+
+    if (savedUsername.isEmpty || savedPassword.isEmpty) {
+      setState(() {
+        _errorText = 'Belum ada pengguna terdaftar';
+      });
+      return;
+    }
+
+    if (enteredUsername == savedUsername && enteredPassword == savedPassword) {
+      setState(() {
+        _errorText = '';
+      });
+
+      await prefs.setBool('isSignedIn', true);
+      await prefs.setBool('isSignIn', true);
+
+      if (mounted) {
+        context.read<AuthProvider>().signIn(enteredUsername);
+        Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+      }
+    } else {
+      setState(() {
+        _errorText = 'Nama pengguna atau kata sandi salah';
+      });
+    }
   }
 
   @override
@@ -87,12 +122,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   //TO-DO 8: Pasang TextButton Sign In
                   TextButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SignUpScreen(),
-                        ),
-                      );
+                      Navigator.pushNamed(context, '/signup');
                     },
                     child: const Text('Belum Punya Akun? Daftar Di Sini.'),
                   ),

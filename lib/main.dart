@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:wisata_candi_tiaamelia/screens/sign_in_screen.dart';
 import 'package:wisata_candi_tiaamelia/screens/sign_up_screen.dart';
 import 'providers/auth_provider.dart';
 import 'providers/favorite_provider.dart';
@@ -33,8 +34,13 @@ class MyApp extends StatelessWidget {
           seedColor: Colors.deepPurple,
         ),
       ),
-      // home:  MainScreen(),
-      home: SignUpScreen(),
+      home: const MainScreen(),
+      initialRoute: '/',
+      routes: {
+        '/homescreen': (context) => const MainScreen(),
+        '/signin': (context) => const SignInScreen(),
+        '/signup': (context) => const SignUpScreen(),
+      },
     );
   }
 }

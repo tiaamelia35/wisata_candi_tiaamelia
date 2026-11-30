@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wisata_candi_tiaamelia/providers/auth_provider.dart';
 import 'package:wisata_candi_tiaamelia/providers/favorite_provider.dart';
-import 'package:wisata_candi_tiaamelia/screens/sign_in_screen.dart';
 import 'package:wisata_candi_tiaamelia/widgets/profile_info_item.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -19,6 +18,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // Fungsi saat ikon edit ditekan
   void editProfile() {
     debugPrint('Ikon edit ditekan');
+  }
+
+  void signIn() {
+    Navigator.pushNamed(context, '/signin');
   }
 
   @override
@@ -125,14 +128,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             child: const Text('Sign Out'),
                           )
                         : TextButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => SignInScreen(),
-                                ),
-                              );
-                            },
+                            onPressed: signIn,
                             child: const Text('Sign In'),
                           ),
                   ],

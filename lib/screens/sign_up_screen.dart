@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -16,7 +17,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _obscurePassword = true;
 
   //to-do1: Membuat fungsi _signUp
-  void _signUp() {
+  void _signUp() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
     String name = _nameController.text.trim();
     String username = _usernameController.text.trim();
     String password = _passwordController.text.trim();
@@ -32,14 +35,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
       });
       return;
     }
-    print('*** Sign Up Berhasil!');
-    print('Nama: $name');
-    print('Nama Pengguna: $username');
-    print('Password: $password');
 
     setState(() {
       _errorText = '';
     });
+
+    await prefs.setString('fullname', name);
+    await prefs.setString('username', username);
+    await prefs.setString('password', password);
+
+    if (mounted) {
+      Navigator.pushReplacementNamed(context, '/signin');
+    }
   }
 
   //to-do2: Membuat fungsi dispose
@@ -107,6 +114,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ElevatedButton(
                     onPressed: _signUp,
                     child: const Text('Sign Up'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/signin');
+                    },
+                    child: const Text('Sudah Punya Akun? Login Di Sini.'),
                   ),
                 ],
               ),
